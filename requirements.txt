@@ -1,0 +1,14 @@
+gdown==6.5.2
+geopandas==1.2.0
+Jinja2==3.1.6
+lightgbm==4.6.0
+matplotlib==3.11.2
+numpy==2.5.5
+pandas==3.1.2
+pyproj==3.8.0
+PyYAML==6.0.4
+scikit-learn==1.9.1
+scipy==1.18.1
+seaborn==0.13.2
+shapely==2.2.0
+pytest==9.2.0

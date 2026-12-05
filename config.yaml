@@ -1,0 +1,77 @@
+raw_csv: "data/raw/sipcop_san_sebastian_2025.csv"
+drive:
+  file_id: "1kti_e4NgJo2iK9Yur6poLHbwKB5IguCy"
+  expected_sha256: "b04ceb90de3cc120f96aed2f95e2c9316b891063481d2d63bce5e9e6a190691a"
+
+# Supuesto no confirmado por la entidad: x=longitud, y=latitud en EPSG:4326.
+# La pertenencia distrital se verifica con polígono oficial si se incorpora.
+poligono_distrital: null
+distrito_id: "080105"
+
+periodo:
+  inicio: "2025-01-01"
+  fin_panel: "2025-08-28"
+  fin_fuente: "2025-08-29"
+  dias_por_ventana: 15
+  cantidad_ventanas: 16
+  ventanas_iniciales_huella: 9
+  primera_ventana_objetivo: 4
+
+panel:
+  tamano_celda_m: 400
+  origen_cuadricula_m: 0
+  min_registros_concentracion: 2
+  cuantil_concentracion: 0.90
+  cuantil_sensibilidad: 0.80
+
+agrupamiento:
+  dbscan_eps_m: 150
+  dbscan_min_pts: 20
+  hdbscan_tamanos_minimos: [10, 20, 30]
+  eps_sensibilidad_m: [150, 200, 250, 300]
+  min_pts_sensibilidad: [10, 20, 30]
+
+monte_carlo:
+  simulaciones: 999
+  alfa: 0.05
+  regla_ancho_banda: "scott"
+  permutaciones_temporales: 9999
+
+validacion:
+  semilla: 42
+  pliegues:
+    - {entrenamiento_hasta: 9, prueba: 10}
+    - {entrenamiento_hasta: 10, prueba: 11}
+    - {entrenamiento_hasta: 11, prueba: 12}
+    - {entrenamiento_hasta: 12, prueba: 13}
+    - {entrenamiento_hasta: 13, prueba: 14}
+    - {entrenamiento_hasta: 14, prueba: 15}
+    - {entrenamiento_hasta: 15, prueba: 16}
+  ventanas_iniciales_ajuste_interno: 3
+
+modelos:
+  logistica:
+    C: [0.1, 1.0, 10.0]
+  bosque_aleatorio:
+    arboles: [200]
+    profundidad_maxima: [6, null]
+    minimo_muestras_hoja: [2, 5]
+  lightgbm:
+    arboles: [100, 200]
+    tasa_aprendizaje: [0.05, 0.1]
+    hojas: [7, 15]
+  semillas: [42]
+
+bootstrap:
+  replicas: 2000
+  lado_bloque_celdas: 3
+  lados_sensibilidad: [2, 4]
+
+robustez:
+  tamanos_celda_m: [300, 400, 500]
+  ventanas_dias: [7, 15, 30]
+  jitter_maximo_m: 55
+  origenes_ciudadanos:
+    - "TELÉFONO"
+    - "ALARMA"
+    - "WHATSAPP O SIMILARES"
